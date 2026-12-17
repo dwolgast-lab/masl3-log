@@ -1,12 +1,12 @@
 import React from 'react';
-import { ACTION_BUTTONS, QUARTERS, LEAGUES } from '../config';
+import { ACTION_BUTTONS, LEAGUES } from '../config';
 import ActivePenaltiesWidget from '../components/widgets/ActivePenaltiesWidget';
 import ActiveInjuriesWidget from '../components/widgets/ActiveInjuriesWidget';
 
 export default function InGameDashboard({
     gameData, awayCSSColor, homeCSSColor, awayScore, homeScore, quarter, gameEvents,
     setModalStep, setSummaryTeam, triggerAction, activePenaltiesAway, activePenaltiesHome,
-    handlePPGoalScored, handlePenaltyExpired, handleMajorPenaltyRelease, togglePeriod, isPeriodRunning, setCurrentView,
+    handlePPGoalScored, handlePenaltyExpired, handleMajorPenaltyRelease, togglePeriod, isPeriodRunning, setCurrentView, isGameFinal, reopenGame, quarterOptions,
     handleInjuryCleared, lastAddedEventId, setLastAddedEventId, startEditingEvent, deleteEvent,
     startEditingReleaseTime, isDarkMode
 }) {
@@ -81,11 +81,11 @@ export default function InGameDashboard({
                     {/* Right: Controls (Takes only what it needs) */}
                     <div className="flex-none flex items-center justify-end space-x-2 md:space-x-3 pl-2">
                         <div className="flex xl:hidden items-center gap-2 px-3 min-h-11 rounded-lg font-bold text-lg bg-slate-200 text-slate-900 dark:bg-slate-700 dark:text-white" aria-label={`Current quarter ${quarter}, ${isPeriodRunning ? 'running' : 'paused'}`}>
-                            <span className="tabular-nums">{quarter}</span>
+                            <span className="tabular-nums">{isGameFinal ? 'FINAL' : quarter}</span>
                             <span className={`w-3 h-3 rounded-full ${isPeriodRunning ? 'bg-green-500 animate-pulse' : 'bg-slate-400 dark:bg-slate-500'}`}></span>
                         </div>
                         <div className={`rounded-lg p-1 hidden xl:flex ${isDarkMode ? 'bg-slate-700' : 'bg-gray-200'}`}>
-                            {QUARTERS.map(q => (
+                            {quarterOptions.map(q => (
                                 <div key={q} className={`px-2 py-1 md:px-3 md:py-1.5 rounded-md font-bold transition-colors ${quarter === q ? (isDarkMode ? 'bg-white text-slate-900 shadow' : 'bg-black text-white shadow') : textMuted}`}>{q}</div>
                             ))}
                         </div>
@@ -152,9 +152,15 @@ export default function InGameDashboard({
             <ActiveInjuriesWidget activeInjuries={activeInjuries} handleInjuryCleared={handleInjuryCleared} />
 
             <footer className={`flex justify-between items-center p-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.3)] z-10 border-t-2 h-[calc(70px+env(safe-area-inset-bottom))] md:h-[calc(88px+env(safe-area-inset-bottom))] shrink-0 pb-safe gap-2 ${isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}>
-                <button onClick={togglePeriod} className={`shrink-0 px-4 md:px-8 h-full border-2 font-black tracking-wide rounded-lg transition active:scale-[0.97] active:brightness-95 shadow-sm text-sm md:text-base ${isPeriodRunning ? 'bg-red-900 border-red-500 text-red-100 hover:bg-red-800' : 'bg-green-900 border-green-500 text-green-100 hover:bg-green-800'}`}>
-                    {isPeriodRunning ? `⏹ END ${quarter}` : `▶ START ${quarter}`}
-                </button>
+                {isGameFinal ? (
+                    <button onClick={reopenGame} className="shrink-0 px-4 md:px-8 h-full border-2 font-black tracking-wide rounded-lg transition active:scale-[0.97] active:brightness-95 shadow-sm text-sm md:text-base bg-slate-700 border-slate-400 text-white hover:bg-slate-600">
+                        🏁 FINAL
+                    </button>
+                ) : (
+                    <button onClick={togglePeriod} className={`shrink-0 px-4 md:px-8 h-full border-2 font-black tracking-wide rounded-lg transition active:scale-[0.97] active:brightness-95 shadow-sm text-sm md:text-base ${isPeriodRunning ? 'bg-red-900 border-red-500 text-red-100 hover:bg-red-800' : 'bg-green-900 border-green-500 text-green-100 hover:bg-green-800'}`}>
+                        {isPeriodRunning ? `⏹ END ${quarter}` : `▶ START ${quarter}`}
+                    </button>
+                )}
                 
                 {lastEvent ? (
                     <div className="flex-1 min-w-0 flex justify-center">
