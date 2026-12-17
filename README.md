@@ -4,10 +4,11 @@
 
 ## Recent Updates
 
-## [v1.5.0-beta] - 2026-12-17 - Overtime, Warnings & Break-Time Fouls
+## [v1.5.0-beta] - 2026-12-17 - Overtime, Shootout, Warnings & Break-Time Fouls
 
 **New Features**
 * **Overtime Only When Tied:** Ending Q4 tied moves to OT; otherwise the game is marked **🏁 FINAL** (tap to reopen). OT is hidden from the quarter pickers until the game reaches it. Ending OT still tied explains the next step (shootout in the regular season, another OT in the playoffs).
+* **Tiebreak Shootout:** Record each shootout kick (kicker, PK given, scored/missed); best of three then sudden victory, winner announced, kept separate from the game score, and printed on the PDF.
 * **Warnings at a Glance:** The status bar lists each team's warnings, and a **Warnings** button (or tapping the bar) opens both teams' warnings with times and the Y-code a repeat brings.
 * **Fouls on the Break Timer:** Quarter Break and Halftime timers show either team's foul table under a compact, still-running timer.
 

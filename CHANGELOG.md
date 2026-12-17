@@ -2,10 +2,11 @@
 
 All notable changes to the MASL 3 4th Official Log App will be documented in this file.
 
-## [v1.5.0-beta] - 2026-12-17 - Overtime, Warnings & Break-Time Fouls
+## [v1.5.0-beta] - 2026-12-17 - Overtime, Shootout, Warnings & Break-Time Fouls
 
 **New Features**
 * **Overtime Only When Tied:** Ending Q4 with the score tied moves the game to OT (10:00 sudden victory). Ending Q4 with a winner marks the game **🏁 FINAL** and shows the final score; tap **🏁 FINAL** to reopen a game marked final by mistake. OT no longer appears in the quarter pickers until the game has gone to overtime. Ending OT with a winner marks the game final; ending OT still tied explains the next step (a shootout in the regular season, another 10:00 OT in the playoffs). Previously the app moved to OT after every Q4.
+* **Tiebreak Shootout:** When OT ends tied, the app asks whether to go to the shootout (regular season) or play another OT (playoffs). The shootout screen records each kick: kicker, **PK given** (GK violation) checkbox, and **Scored** / **Missed**. It follows Rule 7.4 (best of three, then sudden victory), announces the winner, and **End Game** marks the game final. A player who kicked within their team's last two kicks needs confirmation to kick again. **Undo Last** removes a kick. The shootout does not change the game score; its tally shows as "SO 2 - 1" under the score, and the PDF worksheet gets a Shootout table after the score.
 * **Warnings at a Glance:** The status bar under the score now lists each team's warnings (e.g. `DELAY · ENCROACH X2`). Tapping it, or the new **Warnings** button beside **Foul Summary**, opens a panel with both teams' warnings, when each was given, and the Yellow card code a repeat brings ("Next one: Y14" / "Escalated to Y14"). In portrait, the Warnings and Foul Summary buttons stack.
 * **Team Fouls on the Break Timer:** The Quarter Break and Halftime timers (full-size and minimized) have a fouls button for each team. Choosing one shows that team's foul table under a compact timer that keeps counting; switch teams with the same buttons, or tap **Hide Fouls** to return to the full timer.
 

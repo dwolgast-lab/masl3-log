@@ -1,12 +1,13 @@
 import React from 'react';
 import { ACTION_BUTTONS, LEAGUES, TEAM_WARNINGS, WARNING_SHORT } from '../config';
+import { shootoutStatus } from '../utils';
 import ActivePenaltiesWidget from '../components/widgets/ActivePenaltiesWidget';
 import ActiveInjuriesWidget from '../components/widgets/ActiveInjuriesWidget';
 
 export default function InGameDashboard({
     gameData, awayCSSColor, homeCSSColor, awayScore, homeScore, quarter, gameEvents,
     setModalStep, setSummaryTeam, triggerAction, activePenaltiesAway, activePenaltiesHome,
-    handlePPGoalScored, handlePenaltyExpired, handleMajorPenaltyRelease, togglePeriod, isPeriodRunning, setCurrentView, isGameFinal, reopenGame, quarterOptions,
+    handlePPGoalScored, handlePenaltyExpired, handleMajorPenaltyRelease, togglePeriod, isPeriodRunning, setCurrentView, isGameFinal, reopenGame, quarterOptions, shootout, openShootout,
     handleInjuryCleared, lastAddedEventId, setLastAddedEventId, startEditingEvent, deleteEvent,
     startEditingReleaseTime, isDarkMode
 }) {
@@ -70,10 +71,13 @@ export default function InGameDashboard({
                         </div>
 
                         {/* Score Box put on a serious padding diet */}
+                        <div className="shrink-0 flex flex-col items-center">
                         <div className={`shrink-0 font-mono font-black tabular-nums text-2xl sm:text-3xl md:text-4xl lg:text-5xl px-3 md:px-5 py-1 rounded-xl shadow-inner border flex items-center justify-center mx-2 md:mx-4 bg-slate-100 border-slate-200 text-slate-900 dark:bg-slate-900 dark:border-slate-700 dark:text-white`}>
                             <span className="w-6 md:w-8 lg:w-10 text-right">{awayScore}</span> 
                             <span className="mx-2 md:mx-3 opacity-50">-</span> 
                             <span className="w-6 md:w-8 lg:w-10 text-left">{homeScore}</span>
+                        </div>
+                        {shootout.kicks.length > 0 && (() => { const so = shootoutStatus(shootout.kicks); return <span className="text-xs font-black tracking-wider text-slate-500 dark:text-slate-400 tabular-nums">SO {so.away} - {so.home}</span>; })()}
                         </div> 
 
                         <div className="flex flex-1 justify-start items-center space-x-2 min-w-0">
@@ -167,7 +171,11 @@ export default function InGameDashboard({
             <ActiveInjuriesWidget activeInjuries={activeInjuries} handleInjuryCleared={handleInjuryCleared} />
 
             <footer className={`flex justify-between items-center p-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.3)] z-10 border-t-2 h-[calc(70px+env(safe-area-inset-bottom))] md:h-[calc(88px+env(safe-area-inset-bottom))] shrink-0 pb-safe gap-2 ${isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}>
-                {isGameFinal ? (
+                {shootout.active && !isGameFinal ? (
+                    <button onClick={openShootout} className="shrink-0 px-4 md:px-8 h-full border-2 font-black tracking-wide rounded-lg transition active:scale-[0.97] active:brightness-95 shadow-sm text-sm md:text-base bg-purple-800 border-purple-400 text-white hover:bg-purple-700">
+                        🥅 SHOOTOUT
+                    </button>
+                ) : isGameFinal ? (
                     <button onClick={reopenGame} className="shrink-0 px-4 md:px-8 h-full border-2 font-black tracking-wide rounded-lg transition active:scale-[0.97] active:brightness-95 shadow-sm text-sm md:text-base bg-slate-700 border-slate-400 text-white hover:bg-slate-600">
                         🏁 FINAL
                     </button>

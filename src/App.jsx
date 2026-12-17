@@ -5,7 +5,7 @@
  * ========================================================================= */
 
 import { useState, useEffect, useRef } from 'react';
-import { useStickyState, formatTime, calcReleaseTime, calcInjuryReturn, getTeamColor, textSafeColor, toElapsedSeconds, quarterMinutes } from './utils';
+import { useStickyState, formatTime, calcReleaseTime, calcInjuryReturn, getTeamColor, textSafeColor, toElapsedSeconds, quarterMinutes, shootoutStatus } from './utils';
 import { WARNING_ESCALATION, QUARTERS } from './config';
 import { usePenaltyHandlers } from './hooks/usePenaltyHandlers';
 import { useModalWorkflow } from './hooks/useModalWorkflow';
@@ -16,6 +16,7 @@ import TimerOverlay from './components/TimerOverlay';
 import AlertOverlay from './components/AlertOverlay';
 import FoulSummary from './components/FoulSummary';
 import WarningSummary from './components/WarningSummary';
+import ShootoutModal from './components/modals/ShootoutModal';
 import EventLog from './components/EventLog';
 
 import WarningModal from './components/modals/WarningModal';
@@ -67,6 +68,7 @@ export default function App() {
     const [quarter, setQuarter] = useStickyState('Q1', 'masl-quarter');
     const [isPeriodRunning, setIsPeriodRunning] = useStickyState(false, 'masl-period-running');
     const [isGameFinal, setIsGameFinal] = useStickyState(false, 'masl-game-final');
+    const [shootout, setShootout] = useStickyState({ active: false, kicks: [] }, 'masl-shootout');
     const [gameEvents, setGameEvents] = useStickyState([], 'masl-events');
 
     const [activeRosterModal, setActiveRosterModal] = useState(null);
@@ -212,7 +214,10 @@ export default function App() {
                 } else if (quarter === 'Q4') {
                     alert(`Tied ${awayScore} - ${homeScore} after the 4th Quarter. The game goes to a 10:00 sudden-victory overtime.`);
                 } else {
-                    alert(`Still tied ${awayScore} - ${homeScore} after overtime.\n\nRegular season: the game is decided by a shootout.\nPlayoffs: start another 10:00 overtime period.`);
+                    if (window.confirm(`Still tied ${awayScore} - ${homeScore} after overtime.\n\nRegular season: tap OK to start the tiebreak shootout.\nPlayoffs: tap Cancel, then start another 10:00 overtime period.`)) {
+                        setShootout({ active: true, kicks: [] });
+                        setModalStep('SHOOTOUT');
+                    }
                 }
                 if (quarter === 'Q4' && tied) setQuarter('OT');
                 return;
@@ -227,6 +232,7 @@ export default function App() {
         if (!window.confirm("This game is marked FINAL. Reopen it?")) return;
         setIsGameFinal(false);
         if (quarter === 'Q4' && awayScore === homeScore) setQuarter('OT');
+        if (shootout.kicks.length && awayScore === homeScore) setShootout(s => ({ ...s, active: true }));
     };
 
     const handlePlayerSelect = (entity) => {
@@ -496,7 +502,7 @@ export default function App() {
                 activeRosterModal={activeRosterModal} setActiveRosterModal={setActiveRosterModal} showStartersModal={showStartersModal} setShowStartersModal={setShowStartersModal}
                 newPlayer={newPlayer} setNewPlayer={setNewPlayer} newBench={newBench} setNewBench={setNewBench}
                 setCurrentView={setCurrentView} clearAllGameData={clearAllGameData}
-                onExportPDF={() => import('./alternatePdfEngine').then(m => m.generateAlternatePDF(gameData, homeRoster, awayRoster, homeBench, awayBench, gameEvents))}
+                onExportPDF={() => import('./alternatePdfEngine').then(m => m.generateAlternatePDF(gameData, homeRoster, awayRoster, homeBench, awayBench, gameEvents, shootout.kicks))}
                 isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode}
             />
         );
@@ -516,6 +522,7 @@ export default function App() {
                 handleMajorPenaltyRelease={handleMajorPenaltyRelease}
                 togglePeriod={togglePeriod} isPeriodRunning={isPeriodRunning} setCurrentView={setCurrentView}
                 isGameFinal={isGameFinal} reopenGame={reopenGame} quarterOptions={quarterOptions}
+                shootout={shootout} openShootout={() => setModalStep('SHOOTOUT')}
                 handleInjuryCleared={(id) => setGameEvents(gameEvents.map(ev => ev.id === id ? { ...ev, clearedInjury: true } : ev))}
                 lastAddedEventId={lastAddedEventId} setLastAddedEventId={setLastAddedEventId}
                 startEditingEvent={startEditingEvent} deleteEvent={deleteEvent}
@@ -525,6 +532,19 @@ export default function App() {
 
             {modalStep === 'FOUL_SUMMARY' && (
                 <FoulSummary summaryTeam={summaryTeam} setSummaryTeam={setSummaryTeam} gameData={gameData} awayRoster={awayRoster} homeRoster={homeRoster} gameEvents={gameEvents} awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} onClose={() => setModalStep(null)} />
+            )}
+
+            {modalStep === 'SHOOTOUT' && (
+                <ShootoutModal shootout={shootout} setShootout={setShootout} gameData={gameData} awayRoster={awayRoster} homeRoster={homeRoster}
+                    awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} onClose={() => setModalStep(null)}
+                    onFinish={() => {
+                        const so = shootoutStatus(shootout.kicks);
+                        setShootout(s => ({ ...s, active: false }));
+                        setIsGameFinal(true);
+                        setModalStep(null);
+                        alert(`FINAL: ${gameData.awayTeam || 'AWAY'} ${awayScore} - ${homeScore} ${gameData.homeTeam || 'HOME'}
+Shootout: ${so.away} - ${so.home}`);
+                    }} />
             )}
 
             {modalStep === 'WARNING_SUMMARY' && (

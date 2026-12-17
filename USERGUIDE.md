@@ -103,7 +103,16 @@ To start the match clock, click the green **▶ START Q1** button in the bottom 
 
 * When you end Q4 with the score **tied**, the app moves to **OT** (a 10:00 sudden-victory period). Overtime is not offered anywhere in the app until the game is tied after Q4.
 * When you end Q4 (or OT) with a **winner**, the app shows the final score and the period button changes to **🏁 FINAL**. If the game was marked final by mistake (for example, a goal needs to be removed), tap **🏁 FINAL** to reopen it.
-* If the score is **still tied after OT**, the app reminds you of the next step: a shootout in the regular season, or another 10:00 overtime in the playoffs (tap **▶ START OT** again).
+* If the score is **still tied after OT**, the app asks which comes next. **Regular season:** tap **OK** to open the tiebreak shootout. **Playoffs:** tap **Cancel**, then **▶ START OT** for another 10:00 overtime.
+
+### Tiebreak Shootout
+The shootout is best of three rounds, then sudden victory. It is recorded separately and does **not** change the game score; the shootout tally shows as **SO 2 - 1** under the score, and the period button becomes **🥅 SHOOTOUT** (tap it to reopen the shootout screen).
+
+1. Under the kicking team, tap the **kicker**.
+2. If the goalkeeper's violation turned the attempt into a penalty kick, tick **PK given (GK violation)**.
+3. Tap **✓ Scored** or **✗ Missed**.
+
+The app tracks the rounds and announces the winner as soon as the shootout is decided. Tap **🏁 End Game** to mark the game final. A player who kicked within their team's last two kicks is dimmed, and the app asks before letting them kick again (a player cannot kick again until three kicks are taken). **Undo Last** removes the most recent kick. The exported PDF includes a Shootout table (team, kick number, player, result, and PK).
 
 ---
 
