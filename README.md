@@ -6,6 +6,9 @@
 
 ## [v1.5.0-beta] - 2026-12-17 - Overtime, Shootout, Warnings & Break-Time Fouls
 
+**2026-27 Season**
+* **MASL2 Realignment:** Midwest (Beachtown FC, Chicago Mustangs, Iowa Demon Hawks, Iowa Raptors, OKC Certified Lions, Texas Spurs) and West (Chihuahua Savage, Fresno Valley Kings FC, Gricks TJ, Guadalajara Mariachis FC, Turlock Cal Express); East division teams removed.
+
 **New Features**
 * **Overtime Only When Tied:** Ending Q4 tied moves to OT; otherwise the game is marked **🏁 FINAL** (tap to reopen). OT is hidden from the quarter pickers until the game reaches it. Ending OT still tied explains the next step (shootout in the regular season, another OT in the playoffs).
 * **Tiebreak Shootout:** Record each shootout kick (kicker, PK given, scored/missed); best of three then sudden victory, winner announced, kept separate from the game score, and printed on the PDF.

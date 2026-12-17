@@ -99,19 +99,15 @@ export const TEAMS = [
     // MASL 2
     // ==========================================
     // Departed after 2025-26 (logo files kept in public/logos): Utica Elite Krajisnik FC, Minnesota Blizzard, Omaha Kings, Wichita Wings, Mexico City, Soccer Central FC, Soles De Sonora
-    { id: 'beachtown_fc', name: 'Beachtown FC', league: 'MASL2', division: 'East', color: '#38BDF8', colorName: 'Sky Blue / White', logo: '/logos/Beachtown_FC_logo.png' },
-    { id: 'fc_baltimore_1729', name: 'FC Baltimore 1729', league: 'MASL2', division: 'East', color: '#800000', colorName: 'Burgundy', logo: '/logos/FC_Baltimore_1729_logo.png' },
-    { id: 'harrisburg_heat', name: 'Harrisburg Heat', league: 'MASL2', division: 'East', color: '#C8102E', colorName: 'Red', logo: '/logos/Harrisburg_Heat_logo.png' },
-    { id: 'salisbury_steaks', name: 'Salisbury Steaks', league: 'MASL2', division: 'East', color: '#620000', colorName: 'Maroon / Yellow', logo: '/logos/Salisbury_Steaks_logo.png' },
-    { id: 'spice_city_fc', name: 'Spice City FC', league: 'MASL2', division: 'East', color: '#E35205', colorName: 'Orange', logo: '/logos/Spice_City_FC_logo.png' },
+    { id: 'beachtown_fc', name: 'Beachtown FC', league: 'MASL2', division: 'Midwest', color: '#38BDF8', colorName: 'Sky Blue / White', logo: '/logos/Beachtown_FC_logo.png' },
     { id: 'chicago_mustangs', name: 'Chicago Mustangs', league: 'MASL2', division: 'Midwest', color: '#DC2626', colorName: 'Red / Black', logo: '/logos/Chicago_Mustangs_logo.png' },
     { id: 'iowa_demon_hawks_masl2', name: 'Iowa Demon Hawks', league: 'MASL2', division: 'Midwest', color: '#C8102E', colorName: 'Red', logo: '/logos/Iowa_Demon_Hawks_MASL2_logo.png' },
-    { id: 'iowa_raptors_fc', name: 'Iowa Raptors FC', league: 'MASL2', division: 'Midwest', color: '#008000', colorName: 'Green', logo: '/logos/Iowa_Raptors_MASL2_logo.png' },
-    { id: 'certified_lions_fc', name: 'OKC Certified Lions FC', league: 'MASL2', division: 'Midwest', color: '#B8860B', colorName: 'Gold', logo: '/logos/Certified_Lions_FC_logo.png' },
+    { id: 'iowa_raptors_fc', name: 'Iowa Raptors', league: 'MASL2', division: 'Midwest', color: '#008000', colorName: 'Green', logo: '/logos/Iowa_Raptors_MASL2_logo.png' },
+    { id: 'certified_lions_fc', name: 'OKC Certified Lions', league: 'MASL2', division: 'Midwest', color: '#B8860B', colorName: 'Gold', logo: '/logos/Certified_Lions_FC_logo.png' },
     { id: 'texas_spurs', name: 'Texas Spurs', league: 'MASL2', division: 'Midwest', color: '#000000', colorName: 'Black', logo: '/logos/Texas_Spurs_logo.png' },
     { id: 'chihuahua_savage', name: 'Chihuahua Savage', league: 'MASL2', division: 'West', color: '#DC2626', colorName: 'Red / Black', logo: '/logos/Chihuahua_Savage_logo.png' },
-    { id: 'valley_kings_fc', name: 'Valley Kings FC', league: 'MASL2', division: 'West', color: '#111827', colorName: 'Black / Yellow', logo: '/logos/Valley_Kings_FC_logo.png' },
-    { id: 'gricks_tj', name: 'Gricks TJ (Tijuana, MX)', league: 'MASL2', division: 'West', color: '#111827', colorName: 'Black / Red', logo: '/logos/Gricks_TJ_logo.png' },
+    { id: 'valley_kings_fc', name: 'Fresno Valley Kings FC', league: 'MASL2', division: 'West', color: '#111827', colorName: 'Black / Yellow', logo: '/logos/Valley_Kings_FC_logo.png' },
+    { id: 'gricks_tj', name: 'Gricks TJ', league: 'MASL2', division: 'West', color: '#111827', colorName: 'Black / Red', logo: '/logos/Gricks_TJ_logo.png' },
     { id: 'guadalajara_mariachis_fc', name: 'Guadalajara Mariachis FC', league: 'MASL2', division: 'West', color: '#000000', colorName: 'Black', logo: '/logos/Guadalajara_Mariachis_FC_logo.png' },
     { id: 'turlock_cal_express', name: 'Turlock Cal Express', league: 'MASL2', division: 'West', color: '#000000', colorName: 'Black', logo: '/logos/Turlock_Cal_Express_logo.png' },
 
