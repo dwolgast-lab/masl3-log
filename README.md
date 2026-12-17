@@ -4,6 +4,19 @@
 
 ## Recent Updates
 
+## [v1.5.0-beta] - 2026-12-17 - Overtime, Warnings & Break-Time Fouls
+
+**New Features**
+* **Overtime Only When Tied:** Ending Q4 tied moves to OT; otherwise the game is marked **🏁 FINAL** (tap to reopen). OT is hidden from the quarter pickers until the game reaches it. Ending OT still tied explains the next step (shootout in the regular season, another OT in the playoffs).
+* **Warnings at a Glance:** The status bar lists each team's warnings, and a **Warnings** button (or tapping the bar) opens both teams' warnings with times and the Y-code a repeat brings.
+* **Fouls on the Break Timer:** Quarter Break and Halftime timers show either team's foul table under a compact, still-running timer.
+
+**Improvements**
+* **Major Penalty (Y6)** is now also at the top of the Blue card list (same workflow, still recorded as Y6).
+* **Foul Summary** can switch to the opponent's summary in place.
+
+---
+
 ## [v1.4.1-beta] - 2026-11-13 - Signature Lines on the PDF Worksheet
 
 **New Features**
@@ -83,13 +96,6 @@
 ## [v1.0.2-beta] - 2026-03-18 - Picker State Batching Fix
 **Bug Fixes**
 * **React State Clobbering:** Resolved a deep framework quirk where selecting a Primary Color from the custom dropdown failed to update the dashboard's background UI (leaving the preview box looking white/incorrect). The `TeamConfigCard` now utilizes a sequential `useEffect` state queue, forcing the application to securely save the Hex code, fully process the render cycle, and *then* save the text name, eliminating the race condition.
-
----
-
-## [v1.0.1-beta] - 2026-03-18 - Visual Color Dictionary
-**Features & Fixes**
-* **Custom Color Dictionary:** Replaced the native OS color picker with a curated, visual dropdown interface. Officials can now explicitly select a generic Primary Color and a Secondary Trim color (e.g., "Pink / White") from a defined grid of colored swatches. This ensures exact, standardized nomenclature is printed on the final PDF report, eliminating formatting inconsistencies.
-* **White-UI Contrast Fix:** Implemented a UI failsafe for teams wearing primary White kits. Selecting "White" mathematically sets the background UI engine to a dark silver (`#9CA3AF`) while explicitly saving the text "White" for the report, preventing the catastrophic UI failure of drawing invisible white text on a white dashboard background.
 
 ---
 

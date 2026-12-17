@@ -1,5 +1,5 @@
 # MASL 4th Official Log App: User Guide
-**Version 1.4.0-beta+**
+**Version 1.5.0-beta**
 
 Welcome to the digital MASL 4th Official Log App. This platform is designed to replace the traditional paper worksheet, automating penalty math, foul accumulation, and timeline tracking so Assistant Referees and 4th Officials can keep their eyes on the game.
 
