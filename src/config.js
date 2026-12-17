@@ -162,6 +162,15 @@ export const TEAMS = [
     { id: 'space_city_fc', name: 'Space City FC (Houston)', league: 'MASLW', division: 'South', color: '#9CA3AF', colorName: 'White / Purple', logo: '/logos/Space_City_FC_logo.png' },
     { id: 'texas_lone_star_sc', name: 'Texas Lone Star SC (Dallas)', league: 'MASLW', division: 'South', color: '#B91C1C', colorName: 'Red', logo: '/logos/Texas_Lone_Star_SC_logo.png' }
 ];
+// Short labels for the dashboard status bar.
+export const WARNING_SHORT = {
+    'Bench Dissent': 'Dissent',
+    'Delay of Game': 'Delay',
+    'Embellishment': 'Embellish',
+    'Encroachment': 'Encroach',
+    'Shootout / PK': 'SO/PK'
+};
+
 export const WARNING_ESCALATION = {
     'Bench Dissent': 'Y2',
     'Delay of Game': 'Y14',
