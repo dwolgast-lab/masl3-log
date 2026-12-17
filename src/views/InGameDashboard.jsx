@@ -1,5 +1,5 @@
 import React from 'react';
-import { ACTION_BUTTONS, QUARTERS, LEAGUES } from '../config';
+import { ACTION_BUTTONS, QUARTERS, LEAGUES, TEAM_WARNINGS, WARNING_SHORT } from '../config';
 import ActivePenaltiesWidget from '../components/widgets/ActivePenaltiesWidget';
 import ActiveInjuriesWidget from '../components/widgets/ActiveInjuriesWidget';
 
@@ -19,6 +19,12 @@ export default function InGameDashboard({
     const awayTOs = 2 - gameEvents.filter(e => e.type === 'Team Timeout' && e.team === 'AWAY').length;
     const homeTOs = 2 - gameEvents.filter(e => e.type === 'Team Timeout' && e.team === 'HOME').length;
     
+    // Warning reasons given to a team, in the standard order, e.g. ['Delay', 'Encroach x2'].
+    const warningLabels = (teamId) => TEAM_WARNINGS.map(reason => {
+        const n = gameEvents.filter(e => e.type === 'Team Warnings' && e.team === teamId && e.warningReason === reason).length;
+        return n === 0 ? null : WARNING_SHORT[reason] + (n > 1 ? ` x${n}` : '');
+    }).filter(Boolean);
+
     const checkVR = (teamId) => {
         const vrs = gameEvents.filter(e => e.type === 'Video Review' && e.initiator === 'Coach' && e.team === teamId);
         if (vrs.length === 0) return 'Y';
@@ -100,6 +106,9 @@ export default function InGameDashboard({
                         <div key={t} className="flex flex-wrap justify-center gap-x-5 gap-y-0.5">
                             <span>Timeouts Left: <span className={`tabular-nums ${tos === 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-900 dark:text-white'}`}>{tos}</span></span>
                             {isMASL && <span>VR Challenge: <span className={checkVR(t) === 'N' ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'}>{checkVR(t)}</span></span>}
+                            <button onClick={() => setModalStep('WARNING_SUMMARY')} className="uppercase font-bold rounded px-1 -my-0.5 py-0.5 hover:bg-slate-200 dark:hover:bg-slate-700 transition active:scale-[0.97]">
+                                Warnings: <span className={warningLabels(t).length ? 'text-orange-700 dark:text-orange-300' : 'text-slate-900 dark:text-white'}>{warningLabels(t).join(' · ') || 'None'}</span>
+                            </button>
                         </div>
                     ))}
                 </div>
@@ -112,7 +121,10 @@ export default function InGameDashboard({
                             {gameData.awayLogo && <img src={gameData.awayLogo} alt="Away" className="w-6 h-6 md:w-8 md:h-8 object-contain shrink-0 mt-0.5" />}
                             <span className="leading-tight line-clamp-2">{gameData.awayTeam || 'AWAY TEAM'}</span>
                         </h2>
-                        <button onClick={() => {setSummaryTeam('AWAY'); setModalStep('FOUL_SUMMARY');}} className="shrink-0 min-h-11 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-bold rounded shadow-sm border transition active:scale-[0.97] active:brightness-95" style={{ color: awayCSSColor, borderColor: awayCSSColor }}>Foul Summary</button>
+                        <div className="flex portrait:flex-col justify-end gap-2 shrink-0">
+                            <button onClick={() => setModalStep('WARNING_SUMMARY')} className="shrink-0 min-h-11 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-bold rounded shadow-sm border transition active:scale-[0.97] active:brightness-95" style={{ color: awayCSSColor, borderColor: awayCSSColor }}>Warnings{warningLabels('AWAY').length ? ` (${warningLabels('AWAY').length})` : ''}</button>
+                            <button onClick={() => {setSummaryTeam('AWAY'); setModalStep('FOUL_SUMMARY');}} className="shrink-0 min-h-11 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-bold rounded shadow-sm border transition active:scale-[0.97] active:brightness-95" style={{ color: awayCSSColor, borderColor: awayCSSColor }}>Foul Summary</button>
+                        </div>
                     </div>
                     <div className="grid grid-cols-2 gap-2 md:gap-3 flex-1">
                         {ACTION_BUTTONS.map(btn => (
@@ -129,7 +141,10 @@ export default function InGameDashboard({
                             {gameData.homeLogo && <img src={gameData.homeLogo} alt="Home" className="w-6 h-6 md:w-8 md:h-8 object-contain shrink-0 mt-0.5" />}
                             <span className="leading-tight line-clamp-2">{gameData.homeTeam || 'HOME TEAM'}</span>
                         </h2>
-                        <button onClick={() => {setSummaryTeam('HOME'); setModalStep('FOUL_SUMMARY');}} className="shrink-0 min-h-11 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-bold rounded shadow-sm border transition active:scale-[0.97] active:brightness-95" style={{ color: homeCSSColor, borderColor: homeCSSColor }}>Foul Summary</button>
+                        <div className="flex portrait:flex-col justify-end gap-2 shrink-0">
+                            <button onClick={() => setModalStep('WARNING_SUMMARY')} className="shrink-0 min-h-11 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-bold rounded shadow-sm border transition active:scale-[0.97] active:brightness-95" style={{ color: homeCSSColor, borderColor: homeCSSColor }}>Warnings{warningLabels('HOME').length ? ` (${warningLabels('HOME').length})` : ''}</button>
+                            <button onClick={() => {setSummaryTeam('HOME'); setModalStep('FOUL_SUMMARY');}} className="shrink-0 min-h-11 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-bold rounded shadow-sm border transition active:scale-[0.97] active:brightness-95" style={{ color: homeCSSColor, borderColor: homeCSSColor }}>Foul Summary</button>
+                        </div>
                     </div>
                     <div className="grid grid-cols-2 gap-2 md:gap-3 flex-1">
                         {ACTION_BUTTONS.map(btn => (

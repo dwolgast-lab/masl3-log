@@ -88,7 +88,8 @@ Once setup is complete, click **PROCEED TO KICKOFF ➔** to enter the live game 
 
 ### Dashboard Layout
 * **The Header:** Displays the current score, team logos, and the active quarter.
-* **Status Bar:** Located directly beneath the score. This tracks "Timeouts Left" for each team, and if you are in an MASL match, whether the team's Video Review (VR) Challenge is still available.
+* **Status Bar:** Located directly beneath the score. This tracks "Timeouts Left" for each team, the **Warnings** each team has been given (for example `DELAY · ENCROACH X2`), and if you are in an MASL match, whether the team's Video Review (VR) Challenge is still available.
+* **Warnings Summary:** Tap the warnings on the status bar, or the **Warnings** button beside **Foul Summary**, to see both teams' warnings in one panel: which were given and when, and the Yellow card code that a repeat of each warning brings (shown as **Next one: Y14**, or **Escalated to Y14** once it has happened).
 * **Control Panels:** The left (Away) and right (Home) sides of the screen contain the primary action buttons for logging events to specific teams.
 * **Active Trackers:** The bottom half of the screen contains the **Active Penalties** and **Active Injuries** boards.
 * **The Footer:** Contains the Start/End Quarter toggle, the Undo/Edit bar for the most recent event, and buttons for Media Timeouts and Video Review.

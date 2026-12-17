@@ -15,6 +15,7 @@ import InGameDashboard from './views/InGameDashboard';
 import TimerOverlay from './components/TimerOverlay';
 import AlertOverlay from './components/AlertOverlay';
 import FoulSummary from './components/FoulSummary';
+import WarningSummary from './components/WarningSummary';
 import EventLog from './components/EventLog';
 
 import WarningModal from './components/modals/WarningModal';
@@ -504,6 +505,10 @@ export default function App() {
 
             {modalStep === 'FOUL_SUMMARY' && (
                 <FoulSummary summaryTeam={summaryTeam} gameData={gameData} awayRoster={awayRoster} homeRoster={homeRoster} gameEvents={gameEvents} awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} onClose={() => setModalStep(null)} />
+            )}
+
+            {modalStep === 'WARNING_SUMMARY' && (
+                <WarningSummary gameData={gameData} gameEvents={gameEvents} awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} onClose={() => setModalStep(null)} />
             )}
 
             {modalStep === 'EVENT_LOG' && (
