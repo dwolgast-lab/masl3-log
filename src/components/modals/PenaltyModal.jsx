@@ -11,6 +11,9 @@ const BODY = "p-4 overflow-y-auto flex-1 bg-slate-50 dark:bg-slate-900 grid grid
 const ROW = "flex items-center min-h-[52px] p-3 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-lg shadow-sm hover:border-slate-400 dark:hover:border-slate-500 transition active:scale-[0.97] active:brightness-95 text-left";
 const BACK = "shrink-0 min-h-11 font-bold px-4 rounded bg-black/20 hover:bg-black/30 transition active:scale-[0.97] active:brightness-95";
 
+// Major Penalty (Y6) is a yellow code, but is also offered at the top of the Blue list.
+const MAJOR = PENALTY_CODES['Yellow'].find(p => p.code === 'Y6');
+
 const CARD_BTN = "flex items-center justify-center text-center landscape:flex-1 landscape:aspect-[5/7] min-h-24 rounded-xl shadow-lg border-4 border-black/10 text-2xl font-black transition active:scale-[0.97] active:brightness-95";
 
 export default function PenaltyModal({ modalStep, setModalStep, penaltyData, setPenaltyData, flowTeamColor }) {
@@ -44,7 +47,7 @@ export default function PenaltyModal({ modalStep, setModalStep, penaltyData, set
                     </div>
                     <div className={BODY}>
                         {PENALTY_CODES['Blue']?.map(item => (
-                            <button key={item.code} onClick={() => { setPenaltyData({ ...penaltyData, blueCode: item.code, blueDesc: item.desc }); setModalStep('PLAYER'); }} className={ROW}>
+                            <button key={item.code} onClick={() => { setPenaltyData({ ...penaltyData, color: 'Yellow', blueCode: item.code, blueDesc: item.desc }); setModalStep('PLAYER'); }} className={ROW}>
                                 <span className="font-black text-xl w-14 shrink-0 tabular-nums" style={{ color: flowTeamColor }}>{item.code}</span>
                                 <span className="font-bold text-slate-700 dark:text-slate-200">{item.desc}</span>
                             </button>
@@ -65,7 +68,7 @@ export default function PenaltyModal({ modalStep, setModalStep, penaltyData, set
                     <button onClick={() => setModalStep('CARD_COLOR')} className={BACK}>⬅ Back</button>
                 </div>
                 <div className={BODY}>
-                    {PENALTY_CODES[penaltyData.color]?.map(item => (
+                    {(penaltyData.color === 'Blue' ? [MAJOR, ...PENALTY_CODES['Blue']] : PENALTY_CODES[penaltyData.color])?.map(item => (
                         <button key={item.code} onClick={() => {
                             if (item.code === 'Y6') {
                                 setPenaltyData({ ...penaltyData, code: item.code, desc: item.desc });
@@ -75,7 +78,9 @@ export default function PenaltyModal({ modalStep, setModalStep, penaltyData, set
                                 setModalStep('PLAYER');
                             }
                         }} className={ROW}>
-                            <span className="font-black text-xl w-14 shrink-0 tabular-nums" style={{ color: flowTeamColor }}>{item.code}</span>
+                            {item === MAJOR && penaltyData.color === 'Blue'
+                                ? <span className="font-black text-lg w-14 shrink-0 mr-2 rounded text-center" style={cardStyle('Yellow')}>{item.code}</span>
+                                : <span className="font-black text-xl w-14 shrink-0 tabular-nums" style={{ color: flowTeamColor }}>{item.code}</span>}
                             <span className="font-bold text-slate-700 dark:text-slate-200">{item.desc}</span>
                         </button>
                     ))}

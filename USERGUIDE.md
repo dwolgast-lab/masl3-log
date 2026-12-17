@@ -149,7 +149,9 @@ If the opposing team scores a Power Play Goal, the penalized player may be eligi
 3. If it does not find one, the time keypad opens. Enter the clock time of the goal to release the player.
 
 ### Major Penalty (Y6) Release
-A Y6 (Major Penalty) creates two entries on the Active Penalties board:
+**Y6 (Major Penalty)** is listed under both the **Yellow** and the **Blue** card codes; it is at the top of the Blue list. Either way, you then pick the accompanying blue card reason, the offender, and the teammate who serves the power play. It is recorded as a Y6 either way.
+
+A Y6 creates two entries on the Active Penalties board:
 
 * **Teammate (Server):** Serves the first 2 minutes of power play time. This entry shows a **PPG Scored** button and is released early if the opponent scores.
 * **Offender:** Serves the remaining 5 minutes with no early release possible. This entry shows **"Earliest: Q3 08:14"** — the 7-minute minimum calculated from the penalty time.
