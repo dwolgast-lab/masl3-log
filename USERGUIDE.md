@@ -91,6 +91,7 @@ Once setup is complete, click **PROCEED TO KICKOFF ➔** to enter the live game 
 * **Status Bar:** Located directly beneath the score. This tracks "Timeouts Left" for each team, and if you are in an MASL match, whether the team's Video Review (VR) Challenge is still available.
 * **Control Panels:** The left (Away) and right (Home) sides of the screen contain the primary action buttons for logging events to specific teams.
 * **Foul Summary:** The **Foul Summary** button above each team's panel shows every player's fouls by quarter and half, their game total, and cards received. Tap **⇄ (opponent name)** at the top to switch to the other team's summary without closing it.
+* **Team Fouls During Breaks:** The **Quarter Break** and **Halftime** timers have a button for each team's fouls (on the minimized timer bar they read **Away Fouls** / **Home Fouls**). Tap one to show that team's foul table under a compact timer that keeps counting, switch between the teams with the same buttons, and tap **Hide Fouls** to return to the full-size timer. Use this to give each coach their players' foul counts at the 1st and 3rd quarter breaks.
 * **Active Trackers:** The bottom half of the screen contains the **Active Penalties** and **Active Injuries** boards.
 * **The Footer:** Contains the Start/End Quarter toggle, the Undo/Edit bar for the most recent event, and buttons for Media Timeouts and Video Review.
 
