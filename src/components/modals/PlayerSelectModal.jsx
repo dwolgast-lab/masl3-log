@@ -1,12 +1,11 @@
 import React from 'react';
 import { formatTime, readableTextOn } from '../../utils';
-import { QUARTERS } from '../../config';
 
 export default function PlayerSelectModal({
     modalStep, setModalStep, activeAction, flowTeamColor, modalQuarter, timeInput,
     penaltyData, editingEventId, playerSearchInput, setPlayerSearchInput, filteredFlowRoster,
     handlePlayerSelect, activeBench, requiresSubstituteServer, setRequiresSubstituteServer,
-    benchPenaltyEntity, setBenchPenaltyEntity, goalScorer, isPeriodRunning, setModalQuarter, gameEvents
+    benchPenaltyEntity, setBenchPenaltyEntity, goalScorer, isPeriodRunning, setModalQuarter, gameEvents, quarterOptions
 }) {
     if (modalStep !== 'PLAYER' && modalStep !== 'SERVING_PLAYER' && modalStep !== 'ASSIST') return null;
 
@@ -119,7 +118,7 @@ export default function PlayerSelectModal({
                         <div className="w-full mb-4">
                             <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-2 uppercase text-center tracking-widest">Event Quarter</label>
                             <div className="flex bg-slate-200 dark:bg-slate-800 rounded-lg p-1 w-full justify-between gap-1 shadow-inner border border-slate-300 dark:border-slate-700">
-                                {QUARTERS.map(q => (
+                                {quarterOptions.map(q => (
                                     <button key={q} onClick={() => setModalQuarter(q)} className={`flex-1 min-h-11 rounded-md font-bold text-sm transition active:scale-[0.97] ${modalQuarter === q ? 'bg-black text-white dark:bg-white dark:text-black shadow-md' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'}`}>{q}</button>
                                 ))}
                             </div>

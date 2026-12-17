@@ -96,6 +96,12 @@ Once setup is complete, click **PROCEED TO KICKOFF ➔** to enter the live game 
 ### Managing Periods
 To start the match clock, click the green **▶ START Q1** button in the bottom left. To end the quarter, click the red **⏹ END Q1** button. The app will automatically advance to the next quarter and set a Quarter Break or Halftime timer on the screen.
 
+**End of regulation and overtime:**
+
+* When you end Q4 with the score **tied**, the app moves to **OT** (a 10:00 sudden-victory period). Overtime is not offered anywhere in the app until the game is tied after Q4.
+* When you end Q4 (or OT) with a **winner**, the app shows the final score and the period button changes to **🏁 FINAL**. If the game was marked final by mistake (for example, a goal needs to be removed), tap **🏁 FINAL** to reopen it.
+* If the score is **still tied after OT**, the app reminds you of the next step: a shootout in the regular season, or another 10:00 overtime in the playoffs (tap **▶ START OT** again).
+
 ---
 
 ## 3. Logging Live Game Events

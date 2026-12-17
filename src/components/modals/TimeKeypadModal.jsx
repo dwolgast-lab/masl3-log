@@ -1,12 +1,11 @@
 import React from 'react';
-import { QUARTERS } from '../../config';
 import { formatTime, readableTextOn } from '../../utils';
 
 export default function TimeKeypadModal({
     modalStep, setModalStep, activeAction, flowTeamName, flowTeamColor,
     isPeriodRunning, editingEventId, modalQuarter, setModalQuarter,
     timeInput, handleKeypad, validateAndAdvanceTime, goalFlags, setGoalFlags,
-    manualTimeMode, setManualTimeMode
+    manualTimeMode, setManualTimeMode, quarterOptions
 }) {
     if (modalStep !== 'TIME' && modalStep !== 'MANUAL_TIME_ENTRY') return null;
 
@@ -45,7 +44,7 @@ export default function TimeKeypadModal({
                             {isPPG ? 'Quarter Scored:' : (isRelease || isMajorRelease) ? 'Release Quarter:' : 'Event Quarter'}
                         </label>
                         <div className={`flex rounded-lg p-1 w-full justify-between gap-1 shadow-inner ${isManualTime ? 'bg-blue-100 dark:bg-blue-950' : 'bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700'}`}>
-                            {QUARTERS.map(q => (
+                            {quarterOptions.map(q => (
                                 <button key={q} onClick={() => setModalQuarter(q)} className={`flex-1 min-h-11 rounded-md font-bold text-sm transition active:scale-[0.97] ${modalQuarter === q ? (isManualTime ? 'bg-blue-600 text-white shadow-md' : 'bg-black text-white dark:bg-white dark:text-black shadow-md') : (isManualTime ? 'text-blue-800 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-900' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700')}`}>{q}</button>
                             ))}
                         </div>

@@ -6,7 +6,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useStickyState, formatTime, calcReleaseTime, calcInjuryReturn, getTeamColor, textSafeColor, toElapsedSeconds, quarterMinutes } from './utils';
-import { WARNING_ESCALATION } from './config';
+import { WARNING_ESCALATION, QUARTERS } from './config';
 import { usePenaltyHandlers } from './hooks/usePenaltyHandlers';
 import { useModalWorkflow } from './hooks/useModalWorkflow';
 
@@ -65,6 +65,7 @@ export default function App() {
     const [homeBench, setHomeBench] = useStickyState([], 'masl-homeBench');
     const [quarter, setQuarter] = useStickyState('Q1', 'masl-quarter');
     const [isPeriodRunning, setIsPeriodRunning] = useStickyState(false, 'masl-period-running');
+    const [isGameFinal, setIsGameFinal] = useStickyState(false, 'masl-game-final');
     const [gameEvents, setGameEvents] = useStickyState([], 'masl-events');
 
     const [activeRosterModal, setActiveRosterModal] = useState(null);
@@ -94,6 +95,8 @@ export default function App() {
 
     const awayScore = gameEvents.filter(ev => ev.type === 'Goal / Assist' && ev.team === 'AWAY').length;
     const homeScore = gameEvents.filter(ev => ev.type === 'Goal / Assist' && ev.team === 'HOME').length;
+    // OT is only offered once the game has actually gone to overtime (tied after Q4).
+    const quarterOptions = (quarter === 'OT' || gameEvents.some(ev => ev.quarter === 'OT')) ? QUARTERS : QUARTERS.filter(q => q !== 'OT');
 
     const rawAwayColor = getTeamColor(gameData.awayColor, '#1e40af');
     const rawHomeColor = getTeamColor(gameData.homeColor, '#991b1b');
@@ -200,13 +203,29 @@ export default function App() {
                 const isProLeague = ['MASL', 'MASL2'].includes(gameData.league);
                 const htSeconds = isProLeague ? 900 : 600;
                 startAppTimer('HALFTIME', htSeconds);
-            } else if (quarter === 'Q4') {
-                alert("The 4th Quarter has ended. If going to OT, please change the quarter manually.");
+            } else if (quarter === 'Q4' || quarter === 'OT') {
+                const tied = awayScore === homeScore;
+                if (!tied) {
+                    setIsGameFinal(true);
+                    alert(`FINAL: ${gameData.awayTeam || 'AWAY'} ${awayScore} - ${homeScore} ${gameData.homeTeam || 'HOME'}`);
+                } else if (quarter === 'Q4') {
+                    alert(`Tied ${awayScore} - ${homeScore} after the 4th Quarter. The game goes to a 10:00 sudden-victory overtime.`);
+                } else {
+                    alert(`Still tied ${awayScore} - ${homeScore} after overtime.\n\nRegular season: the game is decided by a shootout.\nPlayoffs: start another 10:00 overtime period.`);
+                }
+                if (quarter === 'Q4' && tied) setQuarter('OT');
+                return;
             }
 
-            const nextQ = quarter === 'Q1' ? 'Q2' : quarter === 'Q2' ? 'Q3' : quarter === 'Q3' ? 'Q4' : quarter === 'Q4' ? 'OT' : 'END';
-            if (nextQ !== 'END') setQuarter(nextQ);
+            const nextQ = quarter === 'Q1' ? 'Q2' : quarter === 'Q2' ? 'Q3' : 'Q4';
+            setQuarter(nextQ);
         }
+    };
+
+    const reopenGame = () => {
+        if (!window.confirm("This game is marked FINAL. Reopen it?")) return;
+        setIsGameFinal(false);
+        if (quarter === 'Q4' && awayScore === homeScore) setQuarter('OT');
     };
 
     const handlePlayerSelect = (entity) => {
@@ -495,6 +514,7 @@ export default function App() {
                 handlePPGoalScored={handlePPGoalScored} handlePenaltyExpired={handlePenaltyExpired}
                 handleMajorPenaltyRelease={handleMajorPenaltyRelease}
                 togglePeriod={togglePeriod} isPeriodRunning={isPeriodRunning} setCurrentView={setCurrentView}
+                isGameFinal={isGameFinal} reopenGame={reopenGame} quarterOptions={quarterOptions}
                 handleInjuryCleared={(id) => setGameEvents(gameEvents.map(ev => ev.id === id ? { ...ev, clearedInjury: true } : ev))}
                 lastAddedEventId={lastAddedEventId} setLastAddedEventId={setLastAddedEventId}
                 startEditingEvent={startEditingEvent} deleteEvent={deleteEvent}
@@ -514,7 +534,7 @@ export default function App() {
                 modalStep={modalStep} setModalStep={setModalStep} activeAction={activeAction} flowTeamName={flowTeamName} flowTeamColor={flowTeamColor}
                 isPeriodRunning={isPeriodRunning} editingEventId={editingEventId} modalQuarter={modalQuarter} setModalQuarter={setModalQuarter}
                 timeInput={timeInput} handleKeypad={handleKeypad} validateAndAdvanceTime={validateAndAdvanceTime} goalFlags={goalFlags} setGoalFlags={setGoalFlags}
-                manualTimeMode={manualTimeMode} setManualTimeMode={setManualTimeMode}
+                manualTimeMode={manualTimeMode} setManualTimeMode={setManualTimeMode} quarterOptions={quarterOptions}
             />
 
             <WarningModal modalStep={modalStep} flowTeamColor={flowTeamColor} finalizeWarning={finalizeWarning} setModalStep={setModalStep} />
@@ -525,7 +545,7 @@ export default function App() {
                 modalStep={modalStep} setModalStep={setModalStep} activeAction={activeAction} flowTeamColor={flowTeamColor} modalQuarter={modalQuarter} timeInput={timeInput}
                 penaltyData={penaltyData} editingEventId={editingEventId} playerSearchInput={playerSearchInput} setPlayerSearchInput={setPlayerSearchInput} filteredFlowRoster={filteredFlowRoster}
                 handlePlayerSelect={handlePlayerSelect} activeBench={activeBench} requiresSubstituteServer={requiresSubstituteServer} setRequiresSubstituteServer={setRequiresSubstituteServer}
-                benchPenaltyEntity={benchPenaltyEntity} setBenchPenaltyEntity={setBenchPenaltyEntity} goalScorer={goalScorer} isPeriodRunning={isPeriodRunning} setModalQuarter={setModalQuarter} gameEvents={gameEvents}
+                benchPenaltyEntity={benchPenaltyEntity} setBenchPenaltyEntity={setBenchPenaltyEntity} goalScorer={goalScorer} isPeriodRunning={isPeriodRunning} setModalQuarter={setModalQuarter} gameEvents={gameEvents} quarterOptions={quarterOptions}
             />
 
             <TimeConfirmModal
