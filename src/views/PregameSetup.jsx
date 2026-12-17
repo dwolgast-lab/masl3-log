@@ -8,6 +8,7 @@ import StartersViewerModal from '../components/modals/StartersViewerModal';
 import RosterEditorModal from '../components/modals/RosterEditorModal';
 import CrewEditorModal from '../components/modals/CrewEditorModal';
 import BugReportModal from '../components/modals/BugReportModal';
+import DemoLoader from '../components/DemoLoader';
 
 export default function PregameSetup({
     gameData, setGameData, handleInputChange, awayCSSColor, homeCSSColor,
@@ -202,6 +203,8 @@ export default function PregameSetup({
                     📥 Export Official PDF Worksheet
                 </button>
             </div>
+
+            {import.meta.env.VITE_DEMO_DATA && <DemoLoader />}
 
             <CrewEditorModal show={showCrewModal} onClose={() => setShowCrewModal(false)} gameData={gameData} handleInputChange={handleInputChange} />
             <StartersViewerModal showStartersModal={showStartersModal} setShowStartersModal={setShowStartersModal} gameData={gameData} awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} awayRoster={awayRoster} homeRoster={homeRoster} />

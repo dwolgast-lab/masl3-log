@@ -225,6 +225,9 @@ When the game is over and you are ready to submit your paperwork:
 ### Starting a New Game
 Once you have saved your PDF and are ready to prepare for your next assignment, click the red **⚠️ End Match & Wipe All Data** button at the bottom of the Setup screen. This will permanently clear the current game from your device's memory.
 
+### Demo Games (Preview Builds Only)
+Test versions of the app (Vercel preview links) show a purple **🧪 PREVIEW BUILD: Demo Game** bar on the Setup screen. Choose a scenario and tap **Load Demo Game** to replace the current game on that device with a fictional one (Riverside FC at Lakeshore United): **Pregame** (teams, crew and rosters only), **Mid-game (Q2)**, **Late Q3** (end it to see the break timer), or **Q4 tied 4-4** (end it to go to OT and the shootout). The live app never shows this bar.
+
 ---
 
 ## 8. Support & Bug Reporting

@@ -15,6 +15,7 @@
 **Improvements**
 * **Major Penalty (Y6)** is now also at the top of the Blue card list (same workflow, still recorded as Y6).
 * **Foul Summary** can switch to the opponent's summary in place.
+* **Preview builds** offer fictional demo games (pregame, mid-game, late Q3, Q4 tied) for testing; not shown in the live app.
 
 ---
 

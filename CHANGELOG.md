@@ -15,6 +15,7 @@ All notable changes to the MASL 3 4th Official Log App will be documented in thi
 * **Foul Summary Team Switch:** A **⇄ (opponent)** button in the Foul Summary header switches to the other team without closing the summary.
 
 **Internal**
+* **Demo Games on Preview Builds:** Vercel preview builds (and local dev) show a **Load Demo Game** bar on the Setup screen with four fictional scenarios (pregame, mid-game Q2, late Q3, Q4 tied 4-4). It is compiled out of production builds (`VITE_DEMO_DATA` in `vite.config.js`); the demo data is invented and loads only after a confirmation.
 * The foul table is a shared `FoulTable` component (Foul Summary and break timer). `demo-2026-12-16/` is git-ignored. The user guide covers all of the above.
 
 ---
