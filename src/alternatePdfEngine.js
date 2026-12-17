@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { LEAGUES } from './config';
+import { shootoutStatus } from './utils';
 
 // Exact MASL Brand Colors for PDF drawing [R, G, B]
 const CARD_COLORS = {
@@ -9,7 +10,7 @@ const CARD_COLORS = {
     Red: [220, 38, 38]
 };
 
-export const generateAlternatePDF = async (gameData, homeRoster, awayRoster, homeBench, awayBench, gameEvents) => {
+export const generateAlternatePDF = async (gameData, homeRoster, awayRoster, homeBench, awayBench, gameEvents, shootoutKicks = []) => {
     try {
         const doc = new jsPDF('p', 'pt', 'letter');
         const pageHeight = doc.internal.pageSize.getHeight();
@@ -143,6 +144,24 @@ export const generateAlternatePDF = async (gameData, homeRoster, awayRoster, hom
             theme: 'grid', headStyles: { fillColor: [220, 220, 220], textColor: 20, halign: 'center' }, bodyStyles: { halign: 'center', fontStyle: 'bold' }, styles: { fontSize: 11, cellPadding: 4 }
         });
         currentY = doc.lastAutoTable.finalY + 5;
+
+        // Tiebreak shootout (does not change the game score above)
+        if (shootoutKicks.length) {
+            const so = shootoutStatus(shootoutKicks);
+            const teamName = (t) => t === 'HOME' ? homeName : awayName;
+            const kickNo = {};
+            autoTable(doc, {
+                startY: currentY, margin: { top: 80, bottom: 50 },
+                head: [[{ content: `Shootout: ${homeName} ${so.home} - ${so.away} ${awayName}${so.winner ? ` (${teamName(so.winner)} wins)` : ''}`, colSpan: 5, styles: { halign: 'center' } }],
+                       ['Team', 'Kick', 'No.', 'Name', 'Result']],
+                body: shootoutKicks.map(k => {
+                    kickNo[k.team] = (kickNo[k.team] || 0) + 1;
+                    return [teamName(k.team), kickNo[k.team], k.player.number, k.player.name, (k.scored ? 'Scored' : 'Missed') + (k.pk ? ' (PK)' : '')];
+                }),
+                theme: 'grid', headStyles: { fillColor: [220, 220, 220], textColor: 20 }, styles: { fontSize: 9, cellPadding: 3 }
+            });
+            currentY = doc.lastAutoTable.finalY + 5;
+        }
 
         autoTable(doc, {
             startY: currentY, margin: { top: 80, bottom: 50 },

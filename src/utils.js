@@ -134,6 +134,21 @@ const relLuminance = ([r, g, b]) => {
 const contrast = (l1, l2) => (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 
 // '#000000' or '#ffffff', whichever has higher WCAG contrast against hex
+// Tiebreak shootout (Rule 7.4): best of three rounds, then sudden victory.
+// Returns goals per team, kicks per team, and the winning team once decided.
+export const shootoutStatus = (kicks) => {
+    const n = (t) => kicks.filter(k => k.team === t).length;
+    const g = (t) => kicks.filter(k => k.team === t && k.scored).length;
+    const na = n('AWAY'), nh = n('HOME'), ga = g('AWAY'), gh = g('HOME');
+    let winner = null;
+    if (na === nh && na >= 3 && ga !== gh) winner = ga > gh ? 'AWAY' : 'HOME';
+    else if (na <= 3 && nh <= 3) {
+        if (ga > gh + (3 - nh)) winner = 'AWAY';
+        else if (gh > ga + (3 - na)) winner = 'HOME';
+    }
+    return { away: ga, home: gh, awayKicks: na, homeKicks: nh, winner };
+};
+
 export const readableTextOn = (hex) => {
     const rgb = parseHex(hex);
     if (!rgb) return '#000000';
