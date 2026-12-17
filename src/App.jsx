@@ -503,7 +503,7 @@ export default function App() {
             />
 
             {modalStep === 'FOUL_SUMMARY' && (
-                <FoulSummary summaryTeam={summaryTeam} gameData={gameData} awayRoster={awayRoster} homeRoster={homeRoster} gameEvents={gameEvents} awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} onClose={() => setModalStep(null)} />
+                <FoulSummary summaryTeam={summaryTeam} setSummaryTeam={setSummaryTeam} gameData={gameData} awayRoster={awayRoster} homeRoster={homeRoster} gameEvents={gameEvents} awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} onClose={() => setModalStep(null)} />
             )}
 
             {modalStep === 'EVENT_LOG' && (
