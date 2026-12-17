@@ -76,3 +76,5 @@ claude --append-system-prompt-file "$HOME\.claude\Fable5.md"
 
 # You can make it an alias so it's easier to start, add to .zshrc:
 alias ccfable='claude --append-system-prompt-file "$HOME\.claude\Fable5.md"'
+
+# Each version update gets an entry into CHANGELOG.md and the most recent 10 changes are entered into README.md
