@@ -504,7 +504,7 @@ export default function App() {
 
     return (
         <div className={`flex flex-col h-dvh pt-safe font-sans relative overflow-hidden transition-colors duration-300 bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-100`}>
-            <TimerOverlay appTimer={appTimer} setAppTimer={setAppTimer} />
+            <TimerOverlay appTimer={appTimer} setAppTimer={setAppTimer} gameData={gameData} awayRoster={awayRoster} homeRoster={homeRoster} gameEvents={gameEvents} awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} />
             <AlertOverlay foulAlert={foulAlert} setFoulAlert={setFoulAlert} />
 
             <InGameDashboard
@@ -524,7 +524,7 @@ export default function App() {
             />
 
             {modalStep === 'FOUL_SUMMARY' && (
-                <FoulSummary summaryTeam={summaryTeam} gameData={gameData} awayRoster={awayRoster} homeRoster={homeRoster} gameEvents={gameEvents} awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} onClose={() => setModalStep(null)} />
+                <FoulSummary summaryTeam={summaryTeam} setSummaryTeam={setSummaryTeam} gameData={gameData} awayRoster={awayRoster} homeRoster={homeRoster} gameEvents={gameEvents} awayCSSColor={awayCSSColor} homeCSSColor={homeCSSColor} onClose={() => setModalStep(null)} />
             )}
 
             {modalStep === 'WARNING_SUMMARY' && (
